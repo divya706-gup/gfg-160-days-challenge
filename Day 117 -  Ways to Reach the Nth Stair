@@ -1,0 +1,31 @@
+// GFG 160 Days Challenge - Day 117
+// Problem: Ways to Reach the Nth Stair
+//
+// Approach: Dynamic Programming (Space Optimization)
+//
+// 1. If n <= 2, return n.
+// 2. Use two variables to store the previous two results.
+// 3. Current ways = previous two ways added together.
+// 4. Update variables until reaching the nth stair.
+//
+// Time Complexity: O(n)
+// Space Complexity: O(1)
+
+class Solution {
+public:
+    int countWays(int n) {
+        if (n <= 2) {
+            return n;
+        }
+
+        int a = 2, b = 1;
+
+        for (int i = 3; i <= n; ++i) {
+            int curr = a + b;
+            b = a;
+            a = curr;
+        }
+
+        return a;
+    }
+};
