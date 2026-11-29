@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢.. | **Day 116 / 160 Completed** |
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢.. | **Day 117 / 160 Completed** |
 ---
 
 ## 📅 Daily Problem Log
@@ -133,6 +133,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 114** | Longest Palindrome in String | [Code](./Day%20114%20-%20Longest%20Palindrome%20in%20String) | $O(N^2)$ | ✅ Completed |
 | **Day 115** | Palindrome SubStrings Count | [Code](./Day%20115%20-%20Palindrome%20SubStrings%20Count) | $O(N^2)$ | ✅ Completed |
 | **Day 116** | Edit Distance | [Code](./Day%20116%20-%20Edit%20Distance) | $O(N \cdot M)$ | ✅ Completed |
+| **Day 117** | Ways to Reach the Nth Stair | [Code](./Day%20117%20-%20Ways%20to%20Reach%20the%20Nth%20Stair) | $O(N)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -253,3 +254,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 114:** Found the longest palindromic substring by expanding outward from every character (handling both odd and even length centres) in $O(N^2)$ time and $O(1)$ auxiliary space.
 * **Day 115:** Counted all palindromic substrings of length $\ge 2$ by expanding outward from every character (for odd lengths) and adjacent character pair (for even lengths) in $O(N^2)$ time and $O(1)$ auxiliary space.
 * **Day 116:** Solved the Edit Distance problem using 2D dynamic programming (or space-optimized 1D DP) to compute the minimum insertions, deletions, and replacements to convert string `s1` of length $N$ into string `s2` of length $M$ in $O(N \cdot M)$ time.
+* **Day 117:** Computed the number of ways to climb $N$ stairs (taking 1 or 2 steps at a time) using the Fibonacci recurrence $\text{ways}(n) = \text{ways}(n-1) + \text{ways}(n-2)$ in $O(N)$ time and $O(1)$ space.
