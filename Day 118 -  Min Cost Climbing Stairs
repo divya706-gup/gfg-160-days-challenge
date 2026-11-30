@@ -1,0 +1,31 @@
+// GFG 160 Days Challenge - Day 118
+// Problem: Min Cost Climbing Stairs
+//
+// Approach:
+// 1. Use space-optimized Dynamic Programming.
+// 2. Maintain the minimum costs of the previous two states.
+// 3. Choose the minimum cost between climbing one step
+//    or two steps.
+// 4. Update the states for the next iteration.
+//
+// Time Complexity: O(n)
+// Space Complexity: O(1)
+
+class Solution {
+public:
+    int minCostClimbingStairs(vector<int>& cost) {
+        int n = cost.size();
+
+        int a = 0, b = 0;
+
+        for (int i = 2; i <= n; i++) {
+            int curr = min(a + cost[i - 1],
+                           b + cost[i - 2]);
+
+            b = a;
+            a = curr;
+        }
+
+        return a;
+    }
+};
