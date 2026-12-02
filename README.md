@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢.. | **Day 118 / 160 Completed** |
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢.. | **Day 119 / 160 Completed** |
 ---
 
 ## 📅 Daily Problem Log
@@ -135,6 +135,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 116** | Edit Distance | [Code](./Day%20116%20-%20Edit%20Distance) | $O(N \cdot M)$ | ✅ Completed |
 | **Day 117** | Ways to Reach the Nth Stair | [Code](./Day%20117%20-%20Ways%20to%20Reach%20the%20Nth%20Stair) | $O(N)$ | ✅ Completed |
 | **Day 118** | Min Cost Climbing Stairs | [Code](./Day%20118%20-%20Min%20Cost%20Climbing%20Stairs) | $O(N)$ | ✅ Completed |
+| **Day 119** | 0 - 1 Knapsack Problem | [Code](./Day%20119%20-%200%20-%201%20Knapsack%20Problem) | $O(N \cdot W)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -257,3 +258,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 116:** Solved the Edit Distance problem using 2D dynamic programming (or space-optimized 1D DP) to compute the minimum insertions, deletions, and replacements to convert string `s1` of length $N$ into string `s2` of length $M$ in $O(N \cdot M)$ time.
 * **Day 117:** Computed the number of ways to climb $N$ stairs (taking 1 or 2 steps at a time) using the Fibonacci recurrence $\text{ways}(n) = \text{ways}(n-1) + \text{ways}(n-2)$ in $O(N)$ time and $O(1)$ space.
 * **Day 118:** Found the minimum cost to reach the top of the stairs in $O(N)$ time and $O(1)$ auxiliary space using bottom-up dynamic programming by tracking the minimum cumulative cost of the previous two steps.
+* **Day 119:** Solved the 0-1 Knapsack problem using Dynamic Programming to maximize total value within weight capacity $W$ by deciding whether to include or exclude each item in $O(N \cdot W)$ time and $O(W)$ auxiliary space (using a 1D space-optimized DP array).
