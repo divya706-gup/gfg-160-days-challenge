@@ -1,0 +1,31 @@
+// GFG 160 Days Challenge - Day 119
+// Problem: 0-1 Knapsack Problem
+//
+// Approach:
+// 1. Use Dynamic Programming with a 1D array.
+// 2. Initialize dp with 0.
+// 3. Iterate through each item.
+// 4. Traverse capacity from W down to wt[i].
+// 5. Choose the maximum value between including
+//    or excluding the current item.
+//
+// Time Complexity: O(n * W)
+// Space Complexity: O(W)
+
+class Solution {
+public:
+    int knapsack(int W, vector<int>& val, vector<int>& wt) {
+        int n = val.size();
+
+        vector<int> dp(W + 1, 0);
+
+        for (int i = 0; i < n; i++) {
+            for (int w = W; w >= wt[i]; w--) {
+                dp[w] = max(dp[w],
+                            val[i] + dp[w - wt[i]]);
+            }
+        }
+
+        return dp[W];
+    }
+};
