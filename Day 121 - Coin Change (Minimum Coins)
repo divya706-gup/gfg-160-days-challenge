@@ -1,0 +1,37 @@
+// GFG 160 Days Challenge - Day 121
+// Problem: Coin Change (Minimum Coins)
+//
+// Approach: Dynamic Programming (Unbounded Knapsack)
+//
+// 1. Initialize dp[0] = 0.
+// 2. Set all other dp values to infinity.
+// 3. For every target sum, check all available coins.
+// 4. If a coin can be used, update the minimum number of coins.
+// 5. Return -1 if the target sum cannot be formed.
+//
+// Time Complexity: O(n * sum)
+// Space Complexity: O(sum)
+
+class Solution {
+public:
+    int minCoins(vector<int>& coins, int sum) {
+        int n = coins.size();
+        const int INF = sum + 1;
+
+        vector<int> dp(sum + 1, INF);
+        dp[0] = 0;
+
+        for (int target = 1; target <= sum; target++) {
+            for (int coin : coins) {
+                if (coin <= target && dp[target - coin] != INF) {
+                    dp[target] = min(
+                        dp[target],
+                        1 + dp[target - coin]
+                    );
+                }
+            }
+        }
+
+        return dp[sum] == INF ? -1 : dp[sum];
+    }
+};
