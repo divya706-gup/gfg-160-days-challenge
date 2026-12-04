@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢.. | **Day 121 / 160 Completed** |
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 122 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -138,6 +138,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 119** | 0 - 1 Knapsack Problem | [Code](./Day%20119%20-%200%20-%201%20Knapsack%20Problem) | $O(N \cdot W)$ | ✅ Completed |
 | **Day 120** | Coin Change | [Code](./Day%20120%20-%20Coin%20Change) | $O(N \cdot \text{sum})$ | ✅ Completed |
 | **Day 121** | Coin Change (Minimum Coins) | [Code](./Day%20121%20-%20Coin%20Change%20(Minimum%20Coins)) | $O(N \cdot \text{sum})$ | ✅ Completed |
+| **Day 122** | Minimum Number of Jumps | [Code](./Day%20122%20-%20Minimum%20Number%20of%20Jumps) | O(N) | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -263,3 +264,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 119:** Solved the 0-1 Knapsack problem using Dynamic Programming to maximize total value within weight capacity $W$ by deciding whether to include or exclude each item in $O(N \cdot W)$ time and $O(W)$ auxiliary space (using a 1D space-optimized DP array).
 * **Day 120:** Computed the total number of ways to make a target sum using a 1D Dynamic Programming array (`dp[j] += dp[j - coin]`), iterating through coins in the outer loop to avoid duplicate combinations in $O(N \cdot \text{sum})$ time and $O(\text{sum})$ space.
 * **Day 121:** Found the minimum number of coins required to make a given sum using 1D Dynamic Programming by iteratively taking the minimum coins needed across all valid coin denominations in $O(N \cdot \text{sum})$ time and $O(\text{sum})$ auxiliary space.
+* **Day 122:** Used a greedy approach to track the maximum reachable index (`maxReach`) and remaining steps in the current jump (`steps`), finding the minimum jumps to reach the end of the array in $O(N)$ time and $O(1)$ space.
