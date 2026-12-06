@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 123 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 124 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -140,6 +140,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 121** | Coin Change (Minimum Coins) | [Code](./Day%20121%20-%20Coin%20Change%20(Minimum%20Coins)) | $O(N \cdot \text{sum})$ | ✅ Completed |
 | **Day 122** | Minimum Number of Jumps | [Code](./Day%20122%20-%20Minimum%20Number%20of%20Jumps) | O(N) | ✅ Completed |
 | **Day 123** | Subset Sum Problem | [Code](./Day%20123%20-%20Subset%20Sum%20Problem) | $O(N \cdot \text{sum})$ | ✅ Completed |
+| **Day 124** | Partition Equal Subset Sum | [Code](./Day%20124%20-%20Partition%20Equal%20Subset%20Sum) | O(N * sum) | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -267,3 +268,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 121:** Found the minimum number of coins required to make a given sum using 1D Dynamic Programming by iteratively taking the minimum coins needed across all valid coin denominations in $O(N \cdot \text{sum})$ time and $O(\text{sum})$ auxiliary space.
 * **Day 122:** Used a greedy approach to track the maximum reachable index (`maxReach`) and remaining steps in the current jump (`steps`), finding the minimum jumps to reach the end of the array in $O(N)$ time and $O(1)$ space.
 * **Day 123:** Used dynamic programming to determine if a subset with a given sum exists by tracking achievable sums in $O(N \cdot \text{sum})$ time and $O(\text{sum})$ space.
+| **Day 124** | Partition Equal Subset Sum | [Code](./Day%20124%20-%20Partition%20Equal%20Subset%20Sum) | O(N * sum) | ✅ Completed |
