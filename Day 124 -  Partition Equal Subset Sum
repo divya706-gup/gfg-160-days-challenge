@@ -1,0 +1,46 @@
+// GFG 160 Days Challenge - Day 124
+// Problem: Partition Equal Subset Sum
+//
+// Approach: Dynamic Programming (1D Tabulation)
+//
+// 1. Calculate the total sum of all array elements.
+// 2. If the total sum is odd, return false.
+// 3. Set target = totalSum / 2.
+// 4. Create a 1D DP array of size target + 1.
+// 5. Initialize dp[0] = true because sum 0 is always possible.
+// 6. Traverse each element of the array.
+// 7. Traverse target backwards from target to the current element.
+// 8. If dp[s - num] is true, mark dp[s] as true.
+// 9. Return dp[target] to check if equal partitioning is possible.
+//
+// Time Complexity: O(N * target)
+// Space Complexity: O(target)
+
+class Solution {
+public:
+    bool equalPartition(vector<int>& arr) {
+        int n = arr.size();
+
+        long long totalSum =
+            accumulate(arr.begin(), arr.end(), 0LL);
+
+        if (totalSum % 2 != 0) {
+            return false;
+        }
+
+        int target = totalSum / 2;
+
+        vector<bool> dp(target + 1, false);
+        dp[0] = true;
+
+        for (int num : arr) {
+            for (int s = target; s >= num; s--) {
+                if (dp[s - num]) {
+                    dp[s] = true;
+                }
+            }
+        }
+
+        return dp[target];
+    }
+};
