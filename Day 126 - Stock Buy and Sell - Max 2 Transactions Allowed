@@ -1,0 +1,41 @@
+
+// GFG 160 Days Challenge - Day 126
+// Problem: Stock Buy and Sell - Max 2 Transactions Allowed
+//
+// Approach: Dynamic Programming (Space Optimized)
+//
+// Maintain four variables:
+// buy1  -> Maximum profit after first buy
+// sell1 -> Maximum profit after first sell
+// buy2  -> Maximum profit after second buy
+// sell2 -> Maximum profit after second sell
+//
+// Time Complexity: O(N)
+// Space Complexity: O(1)
+
+class Solution {
+public:
+    int maxProfit(vector<int> &prices) {
+        if (prices.empty()) {
+            return 0;
+        }
+
+        long long buy1 = LLONG_MIN;
+        long long sell1 = 0;
+
+        long long buy2 = LLONG_MIN;
+        long long sell2 = 0;
+
+        for (int price : prices) {
+            long long p = price;
+
+            buy1 = max(buy1, -p);
+            sell1 = max(sell1, buy1 + p);
+
+            buy2 = max(buy2, sell1 - p);
+            sell2 = max(sell2, buy2 + p);
+        }
+
+        return (int)sell2;
+    }
+};
