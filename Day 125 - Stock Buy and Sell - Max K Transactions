@@ -1,0 +1,66 @@
+
+// GFG 160 Days Challenge - Day 125
+// Problem: Stock Buy and Sell - Max K Transactions
+//
+// Approach: Dynamic Programming (Tabulation)
+//
+// 1. Handle edge cases when n = 0 or k = 0.
+// 2. If k >= n/2, use the Greedy approach.
+// 3. Create a DP table of size (k+1) x n.
+// 4. dp[t][i] stores the maximum profit using at most
+//    t transactions up to day i.
+// 5. Maintain bestDiff to optimize the transition.
+// 6. For every transaction and day, calculate:
+//    - Skip the current day.
+//    - Sell the stock on the current day.
+// 7. Update bestDiff for the next day.
+// 8. Return dp[k][n-1].
+//
+// Time Complexity: O(N * K)
+// Space Complexity: O(N * K)
+
+class Solution {
+public:
+    int maxProfit(vector<int>& prices, int k) {
+        int n = prices.size();
+
+        if (n == 0 || k == 0) {
+            return 0;
+        }
+
+        // Case: Unlimited transactions
+        if (k >= n / 2) {
+            int profit = 0;
+
+            for (int i = 1; i < n; i++) {
+                if (prices[i] > prices[i - 1]) {
+                    profit += prices[i] - prices[i - 1];
+                }
+            }
+
+            return profit;
+        }
+
+        vector<vector<int>> dp(
+            k + 1, vector<int>(n, 0)
+        );
+
+        for (int t = 1; t <= k; t++) {
+            int bestDiff = -prices[0];
+
+            for (int i = 1; i < n; i++) {
+                dp[t][i] = max(
+                    dp[t][i - 1],
+                    prices[i] + bestDiff
+                );
+
+                bestDiff = max(
+                    bestDiff,
+                    dp[t - 1][i] - prices[i]
+                );
+            }
+        }
+
+        return dp[k][n - 1];
+    }
+};
