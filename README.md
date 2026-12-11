@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 126 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 127 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -143,6 +143,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 124** | Partition Equal Subset Sum | [Code](./Day%20124%20-%20Partition%20Equal%20Subset%20Sum) | O(N * sum) | ✅ Completed |
 | **Day 125** | Stock Buy and Sell – Max K Transactions Allowed | [Code](./Day%20125%20-%20Stock%20Buy%20and%20Sell%20%E2%80%93%20Max%20K%20Transactions%20Allowed) | $O(N \cdot K)$ | ✅ Completed |
 | **Day 126** | Stock Buy and Sell – Max 2 Transactions Allowed | [Code](./Day%20126%20-%20Stock%20Buy%20and%20Sell%20%E2%80%93%20Max%202%20Transactions%20Allowed) | $O(N)$ | ✅ Completed |
+| **Day 127** | Stickler Thief | [Code](./Day%20127%20-%20Stickler%20Thief) | $O(N)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -273,3 +274,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 124:** Solved the Partition Equal Subset Sum problem by checking if the total array sum is even and reducing it to a 0-1 Subset Sum DP problem with target `totalSum / 2` in $O(N \cdot \text{sum})$ time and $O(\text{sum})$ auxiliary space.
 * **Day 125:** Solved Stock Buy and Sell with at most K transactions using Dynamic Programming by tracking the max profit after buying/selling across `k` transactions in $O(N \cdot K)$ time.
 - **Day 126 (Stock Buy and Sell – Max 2 Transactions Allowed):** Partitioned the problem into two non-overlapping single-transaction windows by precomputing maximum profit from the left (`0` to `i`) and right (`i` to `n-1`) in two linear passes, combining them at each split index to find the global maximum in **$O(N)$** time and **$O(N)$** space.
+* **Day 127:** Used Dynamic Programming with space optimization to maximize loot without robbing two adjacent houses, tracking the previous two maximums in $O(N)$ time and $O(1)$ auxiliary space.
