@@ -1,0 +1,49 @@
+// GFG 160 Days Challenge - Day 127
+// Problem: Stickler Thief
+//
+// Approach: Dynamic Programming (Space Optimization)
+//
+// 1. Handle edge cases when the array is empty or has one element.
+// 2. Initialize two variables:
+//    - a = maximum sum up to the previous index.
+//    - b = maximum sum up to two indices back.
+// 3. Traverse the array from index 2.
+// 4. Consider two choices:
+//    - Pick: Add current element to b.
+//    - Not Pick: Carry forward a.
+// 5. Take the maximum of both choices.
+// 6. Update b and a for the next iteration.
+// 7. Return a as the maximum possible sum.
+//
+// Time Complexity: O(N)
+// Space Complexity: O(1)
+
+class Solution {
+public:
+    int findMaxSum(vector<int>& arr) {
+        int n = arr.size();
+
+        if (n == 0) {
+            return 0;
+        }
+
+        if (n == 1) {
+            return arr[0];
+        }
+
+        int a = max(arr[0], arr[1]);
+        int b = arr[0];
+
+        for (int i = 2; i < n; i++) {
+            int c = b + arr[i];
+            int d = a;
+
+            int curr = max(c, d);
+
+            b = a;
+            a = curr;
+        }
+
+        return a;
+    }
+};
