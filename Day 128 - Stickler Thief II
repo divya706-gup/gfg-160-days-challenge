@@ -1,0 +1,56 @@
+// GFG 160 Days Challenge - Day 128
+// Problem: Stickler Thief II
+//
+// Approach: Dynamic Programming (Space Optimization)
+//
+// 1. Since houses are arranged in a circle, the first and last
+//    houses are adjacent and cannot both be robbed.
+// 2. Divide the problem into two cases:
+//    - Exclude the last house: consider indices 0 to n-2.
+//    - Exclude the first house: consider indices 1 to n-1.
+// 3. Use the Pick and Skip approach for each case.
+// 4. Maintain two variables:
+//    - b: Maximum sum up to two positions back.
+//    - a: Maximum sum up to the previous position.
+// 5. Calculate the current maximum using:
+//    max(b + arr[i], a).
+// 6. Return the maximum result from both cases.
+//
+// Time Complexity: O(N)
+// Space Complexity: O(1)
+
+class Solution {
+public:
+    int findValue(vector<int>& arr, int left, int right) {
+        int b = 0, a = 0;
+
+        for (int i = left; i <= right; i++) {
+            int take = b + arr[i];
+            int skip = a;
+
+            int curr = max(take, skip);
+
+            b = a;
+            a = curr;
+        }
+
+        return a;
+    }
+
+    int maxValue(vector<int>& arr) {
+        int n = arr.size();
+
+        if (n == 0) {
+            return 0;
+        }
+
+        if (n == 1) {
+            return arr[0];
+        }
+
+        int exLast = findValue(arr, 0, n - 2);
+        int exFirst = findValue(arr, 1, n - 1);
+
+        return max(exLast, exFirst);
+    }
+};
