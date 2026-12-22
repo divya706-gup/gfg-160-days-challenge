@@ -1,0 +1,99 @@
+// GFG 160 Days Challenge - Day 131
+// Problem: Boolean Parenthesization
+//
+// Approach: Dynamic Programming (Interval DP)
+//
+// 1. Create two DP tables:
+//    - dpT[i][j]: Number of ways expression evaluates to True.
+//    - dpF[i][j]: Number of ways expression evaluates to False.
+// 2. Initialize base cases for individual operands:
+//    - 'T' -> dpT[i][i] = 1
+//    - 'F' -> dpF[i][i] = 1
+// 3. Traverse expressions using increasing odd lengths.
+// 4. Try every possible operator as a partition point.
+// 5. Get True and False counts from left and right subexpressions.
+// 6. Apply logical operations:
+//    - AND (&)
+//    - OR (|)
+//    - XOR (^)
+// 7. Combine the results and take modulo 10^9 + 7.
+// 8. Return dpT[0][n-1].
+//
+// Time Complexity: O(N^3)
+// Space Complexity: O(N^2)
+
+class Solution {
+public:
+    int countWays(string &s) {
+        int n = s.size();
+
+        const long long MOD = 1000000007LL;
+
+        vector<vector<long long>> dpT(
+            n, vector<long long>(n, 0)
+        );
+
+        vector<vector<long long>> dpF(
+            n, vector<long long>(n, 0)
+        );
+
+        // Base cases
+        for (int i = 0; i < n; i += 2) {
+            if (s[i] == 'T') {
+                dpT[i][i] = 1;
+            } else {
+                dpF[i][i] = 1;
+            }
+        }
+
+        // Interval DP
+        for (int len = 3; len <= n; len += 2) {
+
+            for (int i = 0; i + len - 1 < n; i++) {
+
+                int j = i + len - 1;
+
+                long long waysT = 0;
+                long long waysF = 0;
+
+                for (int k = i + 1; k < j; k += 2) {
+
+                    char op = s[k];
+
+                    long long lt = dpT[i][k - 1];
+                    long long lf = dpF[i][k - 1];
+
+                    long long rt = dpT[k + 1][j];
+                    long long rf = dpF[k + 1][j];
+
+                    if (op == '&') {
+                        waysT = (waysT + lt * rt) % MOD;
+
+                        waysF = (waysF + lt * rf
+                                + lf * rt + lf * rf) % MOD;
+                    }
+
+                    else if (op == '|') {
+                        waysT = (waysT + lt * rt
+                                + lt * rf + lf * rt) % MOD;
+
+                        waysF = (waysF + lf * rf) % MOD;
+                    }
+
+                    else if (op == '^') {
+                        waysT = (waysT + lt * rf
+                                + lf * rt) % MOD;
+
+                        waysF = (waysF + lt * rt
+                                + lf * rf) % MOD;
+                    }
+                }
+
+                dpT[i][j] = waysT;
+                dpF[i][j] = waysF;
+            }
+        }
+
+        return dpT[0][n - 1];
+    }
+};
