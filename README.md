@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 131 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 132 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -148,6 +148,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 129** | Total Decoding Messages | [Code](./Day%20129%20-%20Total%20Decoding%20Messages) | $O(N)$ | ✅ Completed |
 | **Day 130** | Matrix Chain Multiplication | [Code](./Day%20130%20-%20Matrix%20Chain%20Multiplication) | $O(N^3)$ | ✅ Completed |
 | **Day 131** | Boolean Parenthesization | [Code](./Day%20131%20-%20Boolean%20Parenthesization) | $O(N^3)$ | ✅ Completed |
+| **Day 132** | Word Break Check | [Code](./Day%20132%20-%20Word%20Break%20Check) | $O(N \cdot M)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -283,3 +284,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 129:** Counted valid ways to decode a digit string using 1D dynamic programming (bottom-up or space-optimized `prev2`/`prev1`), carefully handling `'0'` edge cases, invalid two-digit pairs (`> 26` or leading zero), and $O(1)$ auxiliary space.
 * **Day 130:** Used interval dynamic programming to find the minimum scalar multiplications needed for a chain of matrices by testing every split point $k$ in $O(N^3)$ time and $O(N^2)$ space.
 * **Day 131:** Solved Boolean Parenthesization using Interval DP (Matrix Chain Multiplication pattern) by tracking both true and false ways for every subexpression across operators (`&`, `|`, `^`) in $O(N^3)$ time and $O(N^2)$ space.
+* **Day 132:** Checked whether the string can be segmented into dictionary words using DP (and a hash set/trie for lookups) to avoid redundant suffix recomputation.
