@@ -1,0 +1,62 @@
+// GFG 160 Days Challenge - Day 132
+// Problem: Word Break Check
+//
+// Approach: Dynamic Programming (Tabulation)
+//
+// 1. Calculate the length of the string.
+// 2. Store all dictionary words in an unordered_set
+//    for efficient searching.
+// 3. Find the maximum length of any dictionary word.
+// 4. Create a DP array where dp[i] represents whether
+//    the substring from index 0 to i-1 can be segmented.
+// 5. Initialize dp[0] = true because an empty string
+//    can always be segmented.
+// 6. Traverse the string from left to right.
+// 7. Check possible starting positions within maxLen.
+// 8. If dp[j] is true and the substring s[j...i-1]
+//    exists in the dictionary, mark dp[i] = true.
+// 9. Return dp[n].
+//
+// Time Complexity: O(N * L^2) average
+// Space Complexity: O(N + D)
+//
+// N = string length
+// L = maximum dictionary word length
+// D = total dictionary storage
+
+class Solution {
+public:
+    bool wordBreak(string s, vector<string>& dictionary) {
+        int n = s.size();
+
+        unordered_set<string> dict(
+            dictionary.begin(), dictionary.end()
+        );
+
+        int maxLen = 0;
+
+        for (const string& word : dictionary) {
+            maxLen = max(maxLen, (int)word.size());
+        }
+
+        vector<bool> dp(n + 1, false);
+        dp[0] = true;
+
+        for (int i = 1; i <= n; i++) {
+
+            int start = max(0, i - maxLen);
+
+            for (int j = start; j < i; j++) {
+
+                if (dp[j] &&
+                    dict.find(s.substr(j, i - j)) != dict.end()) {
+
+                    dp[i] = true;
+                    break;
+                }
+            }
+        }
+
+        return dp[n];
+    }
+};
