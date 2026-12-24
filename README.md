@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 132 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 133 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -60,7 +60,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 41** | Set Matrix Zeros | [Code](./Day%2041%20-%20Set%20Matrix%20Zeros) | $O(N \times M)$ | ✅ Completed |
 | **Day 42** | Two Sum - Pair with Given Sum | [Code](./Day%2042%20-%20Two%20Sum%20-%20Pair%20with%20Given%20Sum) | $O(N)$ | ✅ Completed |All Triplets with Zero Sum
 | **Day 43** | Count Pairs with Given Sum | [Code](./Day%2043%20-%20Count%20Pairs%20with%20Given%20Sum) | $O(N)$ | ✅ Completed |
-| ** Day 44 ** | Find All Triplets with Zero Sum | [Code](./Day%2044%20-%20Find%20All%20Triplets%20with%20Zero%20Sum) | $O(N^2)$ | ✅ Completed |
+| **Day 44** | Find All Triplets with Zero Sum | [Code](./Day%2044%20-%20Find%20All%20Triplets%20with%20Zero%20Sum) | $O(N^2)$ | ✅ Completed |
 | **Day 45** | Intersection of Two Arrays with Duplicate Elements | [Code](./Day%2045%20-%20Intersection%20of%20Two%20Arrays%20with%20Duplicate%20Elements) | $O(N + M)$ | ✅ Completed |
 | **Day 46** | Union of Arrays with Duplicates | [Code](./Day%2046%20-%20Union%20of%20Arrays%20with%20Duplicates) | $O(N + M)$ | ✅ Completed |
 | **Day 47** | Longest Consecutive Subsequence | [Code](./Day%2047%20-%20Longest%20Consecutive%20Subsequence) | $O(N)$ | ✅ Completed |
@@ -149,6 +149,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 130** | Matrix Chain Multiplication | [Code](./Day%20130%20-%20Matrix%20Chain%20Multiplication) | $O(N^3)$ | ✅ Completed |
 | **Day 131** | Boolean Parenthesization | [Code](./Day%20131%20-%20Boolean%20Parenthesization) | $O(N^3)$ | ✅ Completed |
 | **Day 132** | Word Break Check | [Code](./Day%20132%20-%20Word%20Break%20Check) | $O(N \cdot M)$ | ✅ Completed |
+| **Day 133** | Minimum Platforms | [Code](./Day%20133%20-%20Minimum%20Platforms) | $O(N \log N)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -285,3 +286,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 130:** Used interval dynamic programming to find the minimum scalar multiplications needed for a chain of matrices by testing every split point $k$ in $O(N^3)$ time and $O(N^2)$ space.
 * **Day 131:** Solved Boolean Parenthesization using Interval DP (Matrix Chain Multiplication pattern) by tracking both true and false ways for every subexpression across operators (`&`, `|`, `^`) in $O(N^3)$ time and $O(N^2)$ space.
 * **Day 132:** Checked whether the string can be segmented into dictionary words using DP (and a hash set/trie for lookups) to avoid redundant suffix recomputation.
+* **Day 133:** Sorted arrival and departure times separately and used a two-pointer greedy approach to track overlapping trains, finding the minimum platforms needed in $O(N \log N)$ time and $O(1)$ auxiliary space.
