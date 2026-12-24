@@ -1,0 +1,60 @@
+// GFG 160 Days Challenge - Day 133
+// Problem: Minimum Platforms
+//
+// Approach: Greedy Algorithm + Two Pointers
+//
+// 1. Calculate the total number of trains.
+// 2. Copy arrival and departure arrays separately.
+// 3. Sort both arrays to process train timings in order.
+// 4. Initialize platforms and maxPlatforms with 1.
+// 5. Use two pointers to track arrivals and departures.
+// 6. If the next train arrives before or at the departure
+//    time, increment the platform count.
+// 7. Update maxPlatforms whenever a new maximum is reached.
+// 8. Otherwise, decrement the platform count and move
+//    the departure pointer.
+// 9. Return the maximum platforms required.
+//
+// Time Complexity: O(N log N)
+// Space Complexity: O(N)
+
+class Solution {
+public:
+    int minPlatform(vector<int>& arr, vector<int>& dep) {
+        int n = arr.size();
+
+        if (n == 0) {
+            return 0;
+        }
+
+        vector<int> a = arr;
+        vector<int> d = dep;
+
+        sort(a.begin(), a.end());
+        sort(d.begin(), d.end());
+
+        int platforms = 1;
+        int maxPlatforms = 1;
+
+        int i = 1, j = 0;
+
+        while (i < n && j < n) {
+
+            if (a[i] <= d[j]) {
+                platforms++;
+
+                maxPlatforms = max(
+                    maxPlatforms, platforms
+                );
+
+                i++;
+            }
+            else {
+                platforms--;
+                j++;
+            }
+        }
+
+        return maxPlatforms;
+    }
+};
