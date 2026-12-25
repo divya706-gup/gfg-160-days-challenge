@@ -1,0 +1,52 @@
+// GFG 160 Days Challenge - Day 134
+// Problem: Activity Selection
+//
+// Approach: Greedy Algorithm
+//
+// 1. Calculate the total number of activities.
+// 2. Store each activity as a pair of finish and start times.
+// 3. Sort activities based on their finishing times.
+// 4. Select the first activity because it finishes earliest.
+// 5. Initialize count = 1 and store its finish time.
+// 6. Traverse the remaining activities.
+// 7. If the start time of the current activity is greater
+//    than the finish time of the previously selected activity:
+//    - Select the current activity.
+//    - Increment the count.
+//    - Update the last finishing time.
+// 8. Return the maximum number of non-overlapping activities.
+//
+// Time Complexity: O(N log N)
+// Space Complexity: O(N)
+
+class Solution {
+public:
+    int activitySelection(vector<int> &start, vector<int> &finish) {
+        int n = start.size();
+
+        if (n == 0) {
+            return 0;
+        }
+
+        vector<pair<int, int>> activities(n);
+
+        for (int i = 0; i < n; i++) {
+            activities[i] = {finish[i], start[i]};
+        }
+
+        sort(activities.begin(), activities.end());
+
+        int count = 1;
+        int last_finish = activities[0].first;
+
+        for (int i = 1; i < n; i++) {
+
+            if (activities[i].second > last_finish) {
+                count++;
+                last_finish = activities[i].first;
+            }
+        }
+
+        return count;
+    }
+};
