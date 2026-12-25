@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 133 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 134 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -150,6 +150,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 131** | Boolean Parenthesization | [Code](./Day%20131%20-%20Boolean%20Parenthesization) | $O(N^3)$ | ✅ Completed |
 | **Day 132** | Word Break Check | [Code](./Day%20132%20-%20Word%20Break%20Check) | $O(N \cdot M)$ | ✅ Completed |
 | **Day 133** | Minimum Platforms | [Code](./Day%20133%20-%20Minimum%20Platforms) | $O(N \log N)$ | ✅ Completed |
+| **Day 134** | Activity Selection | [Code](./Day%20134%20-%20Activity%20Selection) | $O(N \log N)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -287,3 +288,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 131:** Solved Boolean Parenthesization using Interval DP (Matrix Chain Multiplication pattern) by tracking both true and false ways for every subexpression across operators (`&`, `|`, `^`) in $O(N^3)$ time and $O(N^2)$ space.
 * **Day 132:** Checked whether the string can be segmented into dictionary words using DP (and a hash set/trie for lookups) to avoid redundant suffix recomputation.
 * **Day 133:** Sorted arrival and departure times separately and used a two-pointer greedy approach to track overlapping trains, finding the minimum platforms needed in $O(N \log N)$ time and $O(1)$ auxiliary space.
+* **Day 134:** Selected the maximum number of non-overlapping activities using a greedy approach by sorting intervals by end time (or finish time) and picking each activity whose start time is greater than the previous selected activity's end time in $O(N \log N)$ time.
