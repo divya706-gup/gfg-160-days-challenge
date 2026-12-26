@@ -1,0 +1,86 @@
+// GFG 160 Days Challenge - Day 135
+// Problem: Job Sequencing Problem
+//
+// Approach: Greedy Algorithm + Disjoint Set Union (DSU)
+//
+// 1. Store each job as a pair of profit and deadline.
+// 2. Find the maximum deadline among all jobs.
+// 3. Sort jobs in descending order of profit.
+// 4. Initialize the parent array for available time slots.
+// 5. Process jobs in order of maximum profit.
+// 6. Use findSlot() to find the latest available slot
+//    before or on the job's deadline.
+// 7. If a valid slot exists:
+//    - Schedule the job in that slot.
+//    - Mark the slot as occupied using DSU.
+//    - Increment the completed job count.
+//    - Add the job's profit to totalProfit.
+// 8. Return the number of jobs completed and total profit.
+//
+// Time Complexity: O(N log N + D * α(D))
+// Space Complexity: O(N + D)
+//
+// N = Number of jobs
+// D = Maximum deadline
+// α = Inverse Ackermann function
+
+class Solution {
+public:
+    vector<int> parent;
+
+    int findSlot(int x) {
+        if (parent[x] == x) {
+            return x;
+        }
+
+        return parent[x] = findSlot(parent[x]);
+    }
+
+    vector<int> jobSequencing(vector<int>& deadline,
+                              vector<int>& profit) {
+
+        int n = deadline.size();
+
+        vector<pair<int, int>> jobs;
+        jobs.reserve(n);
+
+        int maxDeadline = 0;
+
+        for (int i = 0; i < n; i++) {
+            jobs.push_back({profit[i], deadline[i]});
+            maxDeadline = max(maxDeadline, deadline[i]);
+        }
+
+        // Sort jobs by descending profit
+        sort(jobs.begin(), jobs.end(),
+             [](const auto& a, const auto& b) {
+                 return a.first > b.first;
+             });
+
+        // Initialize DSU parent array
+        parent.resize(maxDeadline + 1);
+
+        for (int i = 0; i <= maxDeadline; i++) {
+            parent[i] = i;
+        }
+
+        int count = 0;
+        int totalProfit = 0;
+
+        for (const auto& [p, d] : jobs) {
+
+            int slot = findSlot(min(d, maxDeadline));
+
+            if (slot > 0) {
+
+                // Mark current slot as occupied
+                parent[slot] = findSlot(slot - 1);
+
+                count++;
+                totalProfit += p;
+            }
+        }
+
+        return {count, totalProfit};
+    }
+};
