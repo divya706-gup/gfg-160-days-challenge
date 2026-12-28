@@ -1,0 +1,52 @@
+// GFG 160 Days Challenge - Day 137
+// Problem: Maximize Partitions in a String
+//
+// Approach: Greedy Algorithm + Frequency Array
+//
+// 1. Calculate the length of the string.
+// 2. If the string contains only one character, return 1.
+// 3. Create a frequency array of size 26.
+// 4. Store the last occurrence index of every character.
+// 5. Traverse the string from left to right.
+// 6. Update the current partition's ending index using:
+//    end = max(end, freq[s[i] - 'a']).
+// 7. If the current index reaches the ending index:
+//    - Increment the partition count.
+// 8. Continue until the entire string is processed.
+// 9. Return the total number of partitions.
+//
+// Time Complexity: O(N)
+// Space Complexity: O(1)
+
+class Solution {
+public:
+    int maxPartitions(string &s) {
+        int n = s.length();
+
+        if (n <= 1) {
+            return 1;
+        }
+
+        int end = 0;
+        int count = 0;
+
+        vector<int> freq(26, 0);
+
+        // Store last occurrence of each character
+        for (int i = 0; i < n; i++) {
+            freq[s[i] - 'a'] = i;
+        }
+
+        // Find maximum valid partitions
+        for (int i = 0; i < n; i++) {
+
+            end = max(end, freq[s[i] - 'a']);
+
+            if (i == end) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+};
