@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 135 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 136 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -152,6 +152,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 133** | Minimum Platforms | [Code](./Day%20133%20-%20Minimum%20Platforms) | $O(N \log N)$ | ✅ Completed |
 | **Day 134** | Activity Selection | [Code](./Day%20134%20-%20Activity%20Selection) | $O(N \log N)$ | ✅ Completed |
 | **Day 135** | Job Sequencing Problem | [Code](./Day%20135%20-%20Job%20Sequencing%20Problem) | $O(N \log N)$ | ✅ Completed |
+| **Day 136** | Gas Station | [Code](./Day%20136%20-%20Gas%20Station) | $O(N)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -291,3 +292,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 133:** Sorted arrival and departure times separately and used a two-pointer greedy approach to track overlapping trains, finding the minimum platforms needed in $O(N \log N)$ time and $O(1)$ auxiliary space.
 * **Day 134:** Selected the maximum number of non-overlapping activities using a greedy approach by sorting intervals by end time (or finish time) and picking each activity whose start time is greater than the previous selected activity's end time in $O(N \log N)$ time.
 * **Day 135:** Maximized total profit by sorting jobs in descending order of profit and greedily scheduling each job in the latest available slot before its deadline using Disjoint Set Union (or a min-heap/slot array).
+* **Day 136:** Solved the circular tour problem greedily in $O(N)$ time and $O(1)$ space by checking if total gas is at least total cost and resetting the starting station whenever the running fuel balance drops below zero.
