@@ -10,7 +10,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 
 | Progress | Status |
 | :--- | :--- |
-| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 137 / 160 Completed** | 
+| 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢. | **Day 138 / 160 Completed** | 
 ---
 
 ## 📅 Daily Problem Log
@@ -154,6 +154,7 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 | **Day 135** | Job Sequencing Problem | [Code](./Day%20135%20-%20Job%20Sequencing%20Problem) | $O(N \log N)$ | ✅ Completed |
 | **Day 136** | Gas Station | [Code](./Day%20136%20-%20Gas%20Station) | $O(N)$ | ✅ Completed |
 | **Day 137** | Maximize Partitions in a String | [Code](./Day%20137%20-%20Maximize%20Partitions%20in%20a%20String) | $O(N)$ | ✅ Completed |
+| **Day 138** | DFS of Graph | [Code](./Day%20138%20-%20DFS%20of%20Graph) | $O(V + E)$ | ✅ Completed |
 ---
 
 ## 💡 Key Learnings & Takeaways
@@ -295,3 +296,4 @@ Here, I document my daily progress, problem solutions, and key learnings as I so
 * **Day 135:** Maximized total profit by sorting jobs in descending order of profit and greedily scheduling each job in the latest available slot before its deadline using Disjoint Set Union (or a min-heap/slot array).
 * **Day 136:** Solved the circular tour problem greedily in $O(N)$ time and $O(1)$ space by checking if total gas is at least total cost and resetting the starting station whenever the running fuel balance drops below zero.
 * **Day 137:** Recorded the last occurrence of each character and used a greedy two-pointer approach to expand each partition until the current index matched the farthest last index in $O(N)$ time and $O(1)$ space.
+* **Day 138:** Implemented Depth First Search (DFS) on a graph using recursion (or an explicit stack) along with a visited array to avoid revisiting nodes and handling cycles, traversing all vertices and edges in $O(V + E)$ time and $O(V)$ auxiliary space.
