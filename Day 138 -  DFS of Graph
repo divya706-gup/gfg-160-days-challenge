@@ -1,0 +1,49 @@
+// GFG 160 Days Challenge - Day 138
+// Problem: DFS of Graph
+//
+// Approach: Depth First Search (DFS) using Recursion
+//
+// 1. Find the total number of vertices in the graph.
+// 2. Create a visited array initialized with false.
+// 3. Start DFS traversal from vertex 0.
+// 4. Mark the current node as visited.
+// 5. Store the current node in the answer vector.
+// 6. Traverse all adjacent vertices of the current node.
+// 7. If an adjacent vertex is not visited, recursively
+//    call DFS for that vertex.
+// 8. Continue until all reachable vertices are visited.
+// 9. Return the DFS traversal order.
+//
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+//
+// V = Number of vertices
+// E = Number of edges
+
+class Solution {
+public:
+    void dfsHelper(int node, vector<bool>& visited,
+                   vector<int>& ans,
+                   vector<vector<int>>& adj) {
+
+        visited[node] = true;
+        ans.push_back(node);
+
+        for (auto nei : adj[node]) {
+            if (!visited[nei]) {
+                dfsHelper(nei, visited, ans, adj);
+            }
+        }
+    }
+
+    vector<int> dfs(vector<vector<int>>& adj) {
+        int V = adj.size();
+
+        vector<int> ans;
+        vector<bool> visited(V, false);
+
+        dfsHelper(0, visited, ans, adj);
+
+        return ans;
+    }
+};
